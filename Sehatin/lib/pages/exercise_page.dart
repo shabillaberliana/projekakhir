@@ -80,6 +80,26 @@ class _ExercisePageState extends State<ExercisePage> {
     );
   }
 
+  Icon _getMoodIcon(double mood) {
+    int rounded = mood.round();
+    if (rounded <= 2) {
+      return const Icon(Icons.sentiment_very_dissatisfied,
+          size: 32, color: Colors.red);
+    } else if (rounded <= 4) {
+      return const Icon(Icons.sentiment_dissatisfied,
+          size: 32, color: Colors.orange);
+    } else if (rounded <= 6) {
+      return const Icon(Icons.sentiment_neutral,
+          size: 32, color: Colors.yellow);
+    } else if (rounded <= 8) {
+      return const Icon(Icons.sentiment_satisfied,
+          size: 32, color: Colors.lightGreen);
+    } else {
+      return const Icon(Icons.sentiment_very_satisfied,
+          size: 32, color: Colors.green);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final model = Provider.of<HealthModel>(context);
@@ -184,10 +204,16 @@ class _ExercisePageState extends State<ExercisePage> {
                                   style: TextStyle(
                                       fontSize: 14,
                                       fontWeight: FontWeight.w600)),
-                              Text('${model.mood.round()}/10',
-                                  style: const TextStyle(
-                                      fontSize: 20,
-                                      fontWeight: FontWeight.bold)),
+                              Row(
+                                children: [
+                                  Text('${model.mood.round()}/10',
+                                      style: const TextStyle(
+                                          fontSize: 20,
+                                          fontWeight: FontWeight.bold)),
+                                  const SizedBox(width: 8),
+                                  _getMoodIcon(model.mood),
+                                ],
+                              ),
                             ],
                           ),
                         ),
